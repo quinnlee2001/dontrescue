@@ -1,0 +1,130 @@
+/* 〈용사님 구하러 오지 마세요〉 사이트의 꼴(제작가이드 8-5 '작품마다의 꼴', 2026-12-20).
+   공통 틀 crack-site.css 다음에 ?v= 꼬리로 부른다. 자리와 차례는 건드리지 않는다.
+   방향(캐릭터디자인 2절 '그림의 결'): 노을빛 동화 삽화. 저녁 보라 바탕, 노을 주황 강조, 한낮 하늘색 둘째 강조.
+   장식은 셋: ① 절 머리의 지는 해(CSS 반원과 빛살)
+   ② 민원 번호표(인물 카드 모서리 번호, 망명 신청서, 역할의 신상) — 마왕성 민원실 창구의 "다음."
+   ③ 편지(용사의 한마디 줄, 상태창 예) — 판의 엔진이 편지라서.
+   바탕은 위에서 아래로 번지는 저녁 하늘. 움직이는 장식은 없다. 대비는 yongsa_site.py 끝에서 잰다(글자 4.5:1 이상). */
+:root{
+  --bg:#1d1530; --panel:#281d3e; --panel2:#33264c; --line:rgba(246,196,150,.22);
+  --text:#f7ede2; --muted:#cbb9c9; --accent:#f3a865; --accent-ink:#22142a; --accent2:#a9d0ef;
+  --paper:#f6ecd9; --paper-ink:#2c2134; --paper-muted:#6e5a4c; --stamp:#b5452f;
+  --font-head:"Gowun Batang","Noto Serif KR",serif;
+  --font-label:"Cormorant Garamond","Times New Roman",serif;
+  --label-track:.18em;
+  --radius:10px; --btn-radius:999px; --chip-radius:999px;
+  --frame:1px solid rgba(246,196,150,.3);
+  --head-mark:"";
+}
+body{background:
+  radial-gradient(ellipse 60% 30% at 80% -4%,rgba(243,168,101,.28),transparent 70%) fixed,
+  radial-gradient(ellipse 50% 26% at 8% -6%,rgba(169,208,239,.12),transparent 70%) fixed,
+  linear-gradient(180deg,#3a2348 0,#271a3c 380px,var(--bg) 900px) fixed}
+h1,h2,h3,h4,.brand,.hero .one,.pcard .nm b,.pm h3{font-weight:700}
+.sec-head .idx,.brand small,.k,.area,.plabel,.manual>header .n,.ptabs button small{font-weight:600}
+
+/* 머리 띠: 아래에 노을 한 줄 */
+.topbar{border-bottom:1px solid rgba(243,168,101,.45);box-shadow:0 2px 0 rgba(29,21,48,1),0 3px 0 rgba(169,208,239,.18)}
+.brand small{font-family:var(--font-label);font-size:.72rem}
+
+/* 첫 화면: 제목 그림이 아직 없어 글자 제목 */
+.hero .ttl{font-family:var(--font-head);font-size:clamp(2.2rem,5.4vw,3.6rem);line-height:1.2;margin:.4rem 0 .9rem;font-weight:700;
+  color:#fff6ea;text-shadow:0 2px 0 rgba(58,35,72,.8),0 0 24px rgba(243,168,101,.35);word-break:keep-all}
+.hero .ttl small{display:block;font-family:var(--font-label);font-size:.9rem;letter-spacing:.22em;color:var(--accent);margin-top:.5rem;font-weight:700}
+.hero figure{aspect-ratio:9/8}
+
+/* ① 절 머리의 지는 해 */
+.sec-head .idx{color:var(--accent);display:inline-flex;align-items:center;gap:.6rem;font-size:.86rem}
+.sec-head .idx::before{content:"";width:18px;height:9px;flex:none;border-radius:18px 18px 0 0;background:var(--accent);
+  box-shadow:0 2px 0 -0px rgba(0,0,0,0),0 4px 0 -2px var(--accent2)}
+.sec-head{border-bottom:1px solid var(--line);padding-bottom:.9rem}
+.sec-head h2 .dot{color:var(--accent)}
+.strip b{color:var(--accent);font-weight:700}
+.strip{border-color:var(--line)}
+
+/* 상자: 노을빛 위쪽 번짐 */
+.box,.fac,.stat{border:1px solid var(--line);background:linear-gradient(180deg,rgba(243,168,101,.07),transparent 40%),var(--panel)}
+.fac,.stat{border-top:3px solid var(--fc,var(--accent))}
+.filters button,.ptabs button{border-color:var(--line)}
+.filters button[data-f="love"]{border-color:rgba(243,168,101,.6)}
+.filters button[data-f="love"] b{color:var(--accent)}
+.ptabs button small{font-family:var(--font-label);letter-spacing:.12em}
+.pcard:hover .ph{border-color:var(--accent)}
+.hero figure,.place figure,.pcard .ph{box-shadow:0 10px 30px rgba(10,4,20,.45)}
+
+/* ② 민원 번호표: 카드 모서리의 번호 */
+.people{counter-reset:tk}
+.people li{counter-increment:tk}
+.pcard .ph{position:relative}
+.pcard .ph::before{content:"No." counter(tk,decimal-leading-zero);position:absolute;top:8px;left:8px;z-index:1;padding:.28rem .5rem .26rem;
+  font-family:var(--font-label);font-weight:700;font-size:.8rem;letter-spacing:.06em;line-height:1;
+  background:var(--paper);color:var(--paper-ink);border-radius:3px;box-shadow:0 1px 0 rgba(0,0,0,.4);
+  -webkit-mask:radial-gradient(circle 4px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 4px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat;
+          mask:radial-gradient(circle 4px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 4px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat}
+.pcard .love{position:absolute;top:10px;right:10px;z-index:1;font-size:.72rem;line-height:1;padding:.3rem .55rem;border-radius:999px;
+  background:rgba(29,21,48,.8);color:var(--accent);border:1px solid rgba(243,168,101,.55)}
+.tag{border:1px solid var(--accent);color:var(--accent);background:transparent;font-size:.78rem}
+.pm .bond{color:var(--accent);font-weight:700}
+.play[aria-disabled="true"]{border:1px dashed var(--accent);color:var(--accent);background:rgba(243,168,101,.06);opacity:1}
+.pm .chips span{background:transparent;border:1px solid var(--line);color:var(--accent)}
+
+/* 망명 신청서, 역할의 신상: 민원 서류 */
+.role-card pre,.form,.letter{background:var(--paper);color:var(--paper-ink);border:1px solid #d8c39c;border-radius:3px;box-shadow:3px 4px 0 rgba(10,4,20,.35);
+  background-image:linear-gradient(transparent 1.55em,rgba(110,90,76,.12) 1.55em,rgba(110,90,76,.12) calc(1.55em + 1px),transparent calc(1.55em + 1px));background-size:100% 1.6em}
+.role-card pre{font-family:var(--font-head);line-height:1.6}
+.form dt{color:var(--paper-muted)}
+.form h4{color:var(--stamp);font-family:var(--font-head);letter-spacing:.04em}
+.form{position:relative}
+.form::after{content:"접수";position:absolute;right:14px;top:12px;font-family:var(--font-head);font-weight:700;font-size:.82rem;color:var(--stamp);
+  border:2px solid var(--stamp);border-radius:50%;width:46px;height:46px;display:grid;place-items:center;transform:rotate(-12deg);opacity:.8}
+.role-card .pic{background:radial-gradient(ellipse at 50% 120%,rgba(243,168,101,.45),transparent 65%),linear-gradient(180deg,#2c1f44,#4a2c4c);display:grid;place-items:center}
+.role-card .pic img{width:88px;height:88px;object-fit:contain}
+.code{background:#160f24;border:1px solid var(--line);color:#f3e7da}
+.manual>header .n{color:var(--accent2);font-family:var(--font-label);font-size:.9rem}
+
+/* ③ 편지: 용사의 한마디 */
+.letters{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0;padding:0;list-style:none}
+.letter{position:relative;padding:1.1rem 1.1rem 1.3rem;font-family:var(--font-head);line-height:1.6;font-size:.98rem}
+.letter small{display:block;font-family:var(--font-label);font-weight:700;letter-spacing:.14em;color:var(--paper-muted);font-size:.78rem;margin-bottom:.4rem}
+.letter::after{content:"";position:absolute;right:12px;bottom:-10px;width:26px;height:26px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#d3634a,var(--stamp) 62%,#7a2a1d);box-shadow:0 1px 0 rgba(0,0,0,.35)}
+@media (max-width:900px){.letters{grid-template-columns:1fr}}
+
+/* 용사의 길 */
+.road{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;counter-reset:rd}
+.road li{background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius);padding:.75rem .7rem;font-size:.88rem;line-height:1.5;position:relative}
+.road li b{display:block;font-family:var(--font-head);font-size:1.02rem;margin:.15rem 0 .3rem}
+.road li .d{font-family:var(--font-label);font-weight:700;color:var(--accent2);font-size:.82rem;letter-spacing:.06em}
+.road li:last-child{border-color:rgba(243,168,101,.65);background:linear-gradient(180deg,rgba(243,168,101,.16),transparent 70%),var(--panel2)}
+.road li:last-child .d{color:var(--accent)}
+@media (max-width:1000px){.road{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:560px){.road{grid-template-columns:1fr 1fr}}
+.road-note{color:var(--muted);font-size:.93rem;margin:1rem 0 0}
+
+/* 낱말과 하루의 흐름 */
+.glossary{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1rem;margin:0;font-size:.93rem}
+.glossary dt{color:var(--accent);font-family:var(--font-head)}
+.glossary dd{margin:0}
+.flow4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0;padding:0;list-style:none;counter-reset:s}
+.flow4 li{background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius);padding:.75rem;font-size:.9rem;line-height:1.55;counter-increment:s}
+.flow4 li::before{content:counter(s,upper-roman);display:block;font-family:var(--font-label);font-weight:700;color:var(--accent2);font-size:.9rem}
+.flow4 b{display:block;font-family:var(--font-head);font-size:1.05rem}
+@media (max-width:900px){.flow4{grid-template-columns:1fr 1fr}}
+
+/* 장소 탭 두 줄(마왕성과 아랫마을, 용사의 길) */
+.plabel{font-family:var(--font-label);font-size:.86rem;letter-spacing:.18em;color:var(--muted);margin:.2rem 0 .4rem}
+.ptabs+.plabel{margin-top:.4rem}
+
+/* 입장 절 */
+.enter .poster{width:min(270px,70%);margin:0 auto 1.4rem;border-radius:var(--radius);overflow:hidden;border:var(--frame);box-shadow:0 12px 34px rgba(10,4,20,.5)}
+.enter .poster img{width:100%;height:auto}
+
+/* 본문은 공통 틀의 양쪽 맞춤 그대로(제작가이드 8-2 '글 정렬') */
+@media (max-width:600px){
+  .hero figure{order:-1;aspect-ratio:16/9;max-height:none}
+  .hero figcaption{padding:1.6rem .9rem .6rem}
+  .hero figcaption b{font-size:1rem}
+}
+
+/* 좁은 칸(세 칸 카드, 용사의 길 일곱 칸, 편지, 제목)은 양쪽 맞춤이면 낱말 사이가 벌어져 왼쪽 맞춤 */
+.hero .ttl,.hero .one,.role-card .body,.road li,.flow4 li,.letter,.pcard,.fac,.stat,.sec-head p{text-align:left}
